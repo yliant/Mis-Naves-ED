@@ -26,6 +26,7 @@ li{display:flex;gap:.6rem;padding:.42rem 0;border-bottom:1px solid rgba(90,58,23
 li:last-child{border-bottom:0}
 .slot{flex:0 0 5.2rem;color:var(--cyan);font-weight:700}
 .eng{color:var(--green)}
+.exp{color:#ffd60a}
 .note{color:var(--dim);font-size:.92rem;line-height:1.5}
 footer{color:var(--dim);text-align:center;margin-top:2rem;font-size:.85rem}
 .hidden{display:none}
@@ -34,7 +35,7 @@ footer{color:var(--dim);text-align:center;margin-top:2rem;font-size:.85rem}
 <body>
 <main>
 <h1>Mis naves ED</h1>
-<p class="sub">Módulos recomendados para cada nave según su función, con ingeniería.</p>
+<p class="sub">Módulos recomendados para cada nave según su función. <span class="eng">Ingeniería en verde</span>, <span class="exp">experimental en amarillo</span>.</p>
 
 <section class="ship">
 <button type="button" data-ship="caspian"><span><span class="name">Caspian Explorer</span><br><span class="role">Exploración</span></span><span class="chev">▲</span></button>
@@ -50,23 +51,23 @@ footer{color:var(--dim);text-align:center;margin-top:2rem;font-size:.85rem}
 <ul>
 <li><span class="slot">Utilidad ×2</span><span>Disipador de calor <span class="eng">· G1 capacidad de munición</span></span></li>
 <li><span class="slot">Utilidad ×2</span><span>Defensa puntual</span></li>
-<li><span class="slot">Utilidad ×2</span><span>Potenciador de escudo <span class="eng">· G5 resistencia aumentada + bloque térmico</span></span></li>
+<li><span class="slot">Utilidad ×2</span><span>Potenciador de escudo <span class="eng">· G5 resistencia aumentada <span class="exp">+ bloque térmico</span></span></span></li>
 </ul>
 <h2>Internos principales</h2>
 <ul>
-<li><span class="slot">Blindaje</span><span>Aleación ligera Mk II ablativa <span class="eng">· G5 trabajo pesado + blindaje profundo</span></span></li>
-<li><span class="slot">Energía 8</span><span>Planta de energía 7A <span class="eng">· G5 blindada + dispersión térmica</span></span></li>
-<li><span class="slot">Propuls. 7</span><span>Propulsores 7A Mk II optimizados para gravedad <span class="eng">· G5 sucios + arrastre</span></span></li>
-<li><span class="slot">Salto 8</span><span>Motor de distorsión 8A Mk II SCO optimizado para supercarga <span class="eng">· G5 alcance aumentado + gestor de masa</span></span></li>
+<li><span class="slot">Blindaje</span><span>Aleación ligera Mk II ablativa <span class="eng">· G5 trabajo pesado <span class="exp">+ blindaje profundo</span></span></span></li>
+<li><span class="slot">Energía 8</span><span>Planta de energía 7A <span class="eng">· G5 blindada <span class="exp">+ dispersión térmica</span></span></span></li>
+<li><span class="slot">Propuls. 7</span><span>Propulsores 7A Mk II optimizados para gravedad <span class="eng">· G5 sucios <span class="exp">+ arrastre</span></span></span></li>
+<li><span class="slot">Salto 8</span><span>Motor de distorsión 8A Mk II SCO optimizado para supercarga <span class="eng">· G5 alcance aumentado <span class="exp">+ gestor de masa</span></span></span></li>
 <li><span class="slot">Vida 5</span><span>Soporte vital 5D <span class="eng">· G5 ligero</span></span></li>
-<li><span class="slot">Distrib. 7</span><span>Distribuidor de energía 7D <span class="eng">· G5 centrado en motores + racimo de conductos</span></span></li>
+<li><span class="slot">Distrib. 7</span><span>Distribuidor de energía 7D <span class="eng">· G5 centrado en motores <span class="exp">+ racimo de conductos</span></span></span></li>
 <li><span class="slot">Sensores 8</span><span>Sensores 8D <span class="eng">· G5 ligero</span></span></li>
 <li><span class="slot">Combust. 7</span><span>Depósito de combustible 7C (128 t)</span></li>
 </ul>
 <h2>Internos opcionales</h2>
 <ul>
 <li><span class="slot">7</span><span>Recolector de combustible 7A</span></li>
-<li><span class="slot">6</span><span>Generador de escudo 6A <span class="eng">· G5 reforzado + alta capacidad</span></span></li>
+<li><span class="slot">6</span><span>Generador de escudo 6A <span class="eng">· G5 reforzado <span class="exp">+ alta capacidad</span></span></span></li>
 <li><span class="slot">6</span><span>AFMU 6A (reparación de módulos)</span></li>
 <li><span class="slot">5</span><span>Potenciador de salto del Guardián 5H (+10,5 al)</span></li>
 <li><span class="slot">5</span><span>Hangar de vehículos planetarios 5G (2 SRV)</span></li>
@@ -89,44 +90,44 @@ footer{color:var(--dim);text-align:center;margin-top:2rem;font-size:.85rem}
 <p class="note">Combate PvE: láseres para bajar escudos sin gastar munición y multicañones para el casco. Escudo bi-tejido que se regenera rápido entre peleas.</p>
 <h2>Anclajes</h2>
 <ul>
-<li><span class="slot">Grande ×2</span><span>Láser de rayo 3C con cardán <span class="eng">· G5 eficiente + ventilación térmica</span></span></li>
-<li><span class="slot">Grande</span><span>Multicañón 3C con cardán <span class="eng">· G5 sobrecargado + proyectil corrosivo</span></span></li>
-<li><span class="slot">Mediano ×3</span><span>Multicañón 2F con cardán <span class="eng">· G5 sobrecargado + cargador automático</span></span></li>
+<li><span class="slot">Grande ×2</span><span>Láser de rayo 3C con cardán <span class="eng">· G5 eficiente <span class="exp">+ ventilación térmica</span></span></span></li>
+<li><span class="slot">Grande</span><span>Multicañón 3C con cardán <span class="eng">· G5 sobrecargado <span class="exp">+ proyectil corrosivo</span></span></span></li>
+<li><span class="slot">Mediano ×3</span><span>Multicañón 2F con cardán <span class="eng">· G5 sobrecargado <span class="exp">+ cargador automático</span></span></span></li>
 </ul>
 <h2>Utilidad</h2>
 <ul>
-<li><span class="slot">Utilidad ×2</span><span>Potenciador de escudo <span class="eng">· G5 trabajo pesado + supercondensadores</span></span></li>
-<li><span class="slot">Utilidad</span><span>Potenciador de escudo <span class="eng">· G5 resistencia aumentada + bloque térmico</span></span></li>
+<li><span class="slot">Utilidad ×2</span><span>Potenciador de escudo <span class="eng">· G5 trabajo pesado <span class="exp">+ supercondensadores</span></span></span></li>
+<li><span class="slot">Utilidad</span><span>Potenciador de escudo <span class="eng">· G5 resistencia aumentada <span class="exp">+ bloque térmico</span></span></span></li>
 <li><span class="slot">Utilidad</span><span>Disipador de calor <span class="eng">· G1 capacidad de munición</span> (para la célula de escudo)</span></li>
 </ul>
 <h2>Internos principales</h2>
 <ul>
-<li><span class="slot">Blindaje</span><span>Compuesto de grado militar <span class="eng">· G5 trabajo pesado + blindaje profundo</span></span></li>
-<li><span class="slot">Energía 7</span><span>Planta de energía 7A <span class="eng">· G5 sobrecargada + dispersión térmica</span></span></li>
-<li><span class="slot">Propuls. 7</span><span>Propulsores 7A <span class="eng">· G5 sucios + arrastre</span></span></li>
-<li><span class="slot">Salto 5</span><span>Motor de distorsión 5A (SCO) <span class="eng">· G5 alcance aumentado + gestor de masa</span></span></li>
+<li><span class="slot">Blindaje</span><span>Compuesto de grado militar <span class="eng">· G5 trabajo pesado <span class="exp">+ blindaje profundo</span></span></span></li>
+<li><span class="slot">Energía 7</span><span>Planta de energía 7A <span class="eng">· G5 sobrecargada <span class="exp">+ dispersión térmica</span></span></span></li>
+<li><span class="slot">Propuls. 7</span><span>Propulsores 7A <span class="eng">· G5 sucios <span class="exp">+ arrastre</span></span></span></li>
+<li><span class="slot">Salto 5</span><span>Motor de distorsión 5A (SCO) <span class="eng">· G5 alcance aumentado <span class="exp">+ gestor de masa</span></span></span></li>
 <li><span class="slot">Vida 4</span><span>Soporte vital 4D <span class="eng">· G5 ligero</span></span></li>
-<li><span class="slot">Distrib. 7</span><span>Distribuidor de energía 7A <span class="eng">· G5 carga mejorada + superconductos</span></span></li>
+<li><span class="slot">Distrib. 7</span><span>Distribuidor de energía 7A <span class="eng">· G5 carga mejorada <span class="exp">+ superconductos</span></span></span></li>
 <li><span class="slot">Sensores 6</span><span>Sensores 6D <span class="eng">· G5 ligero</span></span></li>
 <li><span class="slot">Combust. 5</span><span>Depósito de combustible 5C</span></li>
 </ul>
 <h2>Internos opcionales</h2>
 <ul>
-<li><span class="slot">6</span><span>Generador de escudo bi-tejido 6C <span class="eng">· G5 reforzado + carga rápida</span></span></li>
-<li><span class="slot">6</span><span>Célula de escudo 6A <span class="eng">· G4 especializada + células jefe</span></span></li>
-<li><span class="slot">6</span><span>Refuerzo de casco 6D <span class="eng">· G5 trabajo pesado + blindaje profundo</span></span></li>
+<li><span class="slot">6</span><span>Generador de escudo bi-tejido 6C <span class="eng">· G5 reforzado <span class="exp">+ carga rápida</span></span></span></li>
+<li><span class="slot">6</span><span>Célula de escudo 6A <span class="eng">· G4 especializada <span class="exp">+ células jefe</span></span></span></li>
+<li><span class="slot">6</span><span>Refuerzo de casco 6D <span class="eng">· G5 trabajo pesado <span class="exp">+ blindaje profundo</span></span></span></li>
 <li><span class="slot">5</span><span>Refuerzo de escudo del Guardián 5D</span></li>
-<li><span class="slot">5</span><span>Refuerzo de casco 5D <span class="eng">· G5 trabajo pesado + blindaje profundo</span></span></li>
+<li><span class="slot">5</span><span>Refuerzo de casco 5D <span class="eng">· G5 trabajo pesado <span class="exp">+ blindaje profundo</span></span></span></li>
 <li><span class="slot">5</span><span>Refuerzo de módulos 5D</span></li>
-<li><span class="slot">4</span><span>Refuerzo de casco 4D <span class="eng">· G5 trabajo pesado + blindaje profundo</span></span></li>
-<li><span class="slot">3</span><span>Refuerzo de casco 3D <span class="eng">· G5 trabajo pesado + blindaje profundo</span></span></li>
+<li><span class="slot">4</span><span>Refuerzo de casco 4D <span class="eng">· G5 trabajo pesado <span class="exp">+ blindaje profundo</span></span></span></li>
+<li><span class="slot">3</span><span>Refuerzo de casco 3D <span class="eng">· G5 trabajo pesado <span class="exp">+ blindaje profundo</span></span></span></li>
 <li><span class="slot">2</span><span>Refuerzo de módulos 2D</span></li>
 <li><span class="slot">1</span><span>Ordenador de atraque avanzado</span></li>
 </ul>
 </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v1</footer>
+<footer>App creada por Yliant Boulanne Varassona · v2</footer>
 </main>
 <script>
 document.querySelectorAll("[data-ship]").forEach(function(b){
