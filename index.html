@@ -19,7 +19,7 @@ h1{margin:.25rem 0 0;font-size:1.6rem;letter-spacing:.12em;text-transform:upperc
 .ship .name{font-size:1.25rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .ship .role{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem}
 .chev{color:var(--accent);font-size:1.1rem}
-.drag{color:var(--muted);font-size:1.3rem;padding:.4rem .2rem;touch-action:none;cursor:grab;flex:0 0 auto}
+.drag{color:var(--muted);font-size:1.5rem;padding:1rem .7rem;margin:-1rem -.4rem -1rem 0;touch-action:none;cursor:grab;flex:0 0 auto}
 .ship.dragging{opacity:.85;position:relative;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.6)}
 .check{width:1.25rem;height:1.25rem;flex:0 0 auto;accent-color:#37d67a;margin:0 .1rem 0 0;cursor:pointer}
 .ship .head{display:flex;align-items:center;gap:.8rem;min-width:0;flex:1}
@@ -161,7 +161,7 @@ footer{color:var(--dim);text-align:center;margin-top:2rem;font-size:.85rem}
 </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v15</footer>
+<footer>App creada por Yliant Boulanne Varassona · v16</footer>
 </main>
 <script>
 document.querySelectorAll("[data-ship]").forEach(function(b){
@@ -195,35 +195,47 @@ document.querySelectorAll("[data-ship]").forEach(function(b){
     h.addEventListener("click",function(ev){ev.stopPropagation();ev.preventDefault();});
     h.addEventListener("pointerdown",function(ev){
       ev.preventDefault(); ev.stopPropagation();
-      h.setPointerCapture(ev.pointerId);
+      var rect=sec.getBoundingClientRect();
+      var ph=document.createElement("div");
+      ph.style.height=rect.height+"px";
+      ph.style.margin=getComputedStyle(sec).margin;
+      ph.style.border="1px dashed rgba(255,140,0,.5)";
+      ph.style.borderRadius="4px";
+      main.insertBefore(ph,sec);
       sec.classList.add("dragging");
-      var startY=ev.clientY;
+      sec.style.position="fixed";
+      sec.style.left=rect.left+"px";
+      sec.style.width=rect.width+"px";
+      sec.style.top=rect.top+"px";
+      sec.style.margin="0";
+      var grabY=ev.clientY-rect.top;
       function move(e){
-        var dy=e.clientY-startY;
-        sec.style.transform="translateY("+dy+"px)";
-        var rect=sec.getBoundingClientRect();
-        var mid=rect.top+rect.height/2;
+        e.preventDefault();
+        var top=e.clientY-grabY;
+        sec.style.top=top+"px";
+        var mid=top+rect.height/2;
         var others=ships().filter(function(x){return x!==sec;});
+        var placed=false;
         for(var i=0;i<others.length;i++){
           var r=others[i].getBoundingClientRect();
-          if(mid<r.top+r.height/2){
-            if(others[i]!==sec.nextElementSibling){main.insertBefore(sec,others[i]);startY=e.clientY;sec.style.transform="";}
-            return;
-          }
+          if(mid<r.top+r.height/2){main.insertBefore(ph,others[i]);placed=true;break;}
         }
-        if(sec!==main.lastElementChild){main.appendChild(sec);startY=e.clientY;sec.style.transform="";}
+        if(!placed) main.appendChild(ph);
       }
       function up(){
-        h.removeEventListener("pointermove",move);
-        h.removeEventListener("pointerup",up);
-        h.removeEventListener("pointercancel",up);
+        document.removeEventListener("pointermove",move);
+        document.removeEventListener("pointerup",up);
+        document.removeEventListener("pointercancel",up);
+        main.insertBefore(sec,ph);
+        ph.remove();
         sec.classList.remove("dragging");
-        sec.style.transform="";
+        sec.style.position="";sec.style.left="";sec.style.width="";
+        sec.style.top="";sec.style.margin="";
         save();
       }
-      h.addEventListener("pointermove",move);
-      h.addEventListener("pointerup",up);
-      h.addEventListener("pointercancel",up);
+      document.addEventListener("pointermove",move,{passive:false});
+      document.addEventListener("pointerup",up);
+      document.addEventListener("pointercancel",up);
     });
   });
 })();
