@@ -19,6 +19,8 @@ h1{margin:.25rem 0 0;font-size:1.6rem;letter-spacing:.12em;text-transform:upperc
 .ship .name{font-size:1.25rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .ship .role{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem}
 .chev{color:var(--accent);font-size:1.1rem}
+.drag{color:var(--muted);font-size:1.3rem;padding:.4rem .2rem;touch-action:none;cursor:grab;flex:0 0 auto}
+.ship.dragging{opacity:.85;position:relative;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.6)}
 .check{width:1.25rem;height:1.25rem;flex:0 0 auto;accent-color:#37d67a;margin:0 .1rem 0 0;cursor:pointer}
 .ship .head{display:flex;align-items:center;gap:.8rem;min-width:0}
 .ship-photo{width:7.5rem;height:4.2rem;object-fit:cover;border:1px solid var(--border);flex:0 0 auto}
@@ -159,7 +161,7 @@ footer{color:var(--dim);text-align:center;margin-top:2rem;font-size:.85rem}
 </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v13</footer>
+<footer>App creada por Yliant Boulanne Varassona · v14</footer>
 </main>
 <script>
 document.querySelectorAll("[data-ship]").forEach(function(b){
@@ -169,6 +171,62 @@ document.querySelectorAll("[data-ship]").forEach(function(b){
     b.querySelector(".chev").textContent=el.classList.contains("hidden")?"▼":"▲";
   });
 });
+// Orden manual de las naves, guardado en el móvil
+(function(){
+  var main=document.querySelector("main")||document.body;
+  function ships(){return Array.prototype.slice.call(document.querySelectorAll(".ship"));}
+  function sid(sec){var b=sec.querySelector(".body");return b?b.id:"";}
+  try{
+    var order=JSON.parse(localStorage.getItem("mis-naves-order")||"[]");
+    order.forEach(function(id){
+      var sec=ships().filter(function(x){return sid(x)===id;})[0];
+      if(sec) main.appendChild(sec);
+    });
+  }catch(e){}
+  function save(){
+    try{localStorage.setItem("mis-naves-order",JSON.stringify(ships().map(sid)));}catch(e){}
+  }
+  ships().forEach(function(sec){
+    var btn=sec.querySelector("button");
+    var h=document.createElement("span");
+    h.className="drag"; h.textContent="\u2630";
+    h.setAttribute("aria-label","Arrastrar para ordenar");
+    btn.appendChild(h);
+    h.addEventListener("click",function(ev){ev.stopPropagation();ev.preventDefault();});
+    h.addEventListener("pointerdown",function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      h.setPointerCapture(ev.pointerId);
+      sec.classList.add("dragging");
+      var startY=ev.clientY;
+      function move(e){
+        var dy=e.clientY-startY;
+        sec.style.transform="translateY("+dy+"px)";
+        var rect=sec.getBoundingClientRect();
+        var mid=rect.top+rect.height/2;
+        var others=ships().filter(function(x){return x!==sec;});
+        for(var i=0;i<others.length;i++){
+          var r=others[i].getBoundingClientRect();
+          if(mid<r.top+r.height/2){
+            if(others[i]!==sec.nextElementSibling){main.insertBefore(sec,others[i]);startY=e.clientY;sec.style.transform="";}
+            return;
+          }
+        }
+        if(sec!==main.lastElementChild){main.appendChild(sec);startY=e.clientY;sec.style.transform="";}
+      }
+      function up(){
+        h.removeEventListener("pointermove",move);
+        h.removeEventListener("pointerup",up);
+        h.removeEventListener("pointercancel",up);
+        sec.classList.remove("dragging");
+        sec.style.transform="";
+        save();
+      }
+      h.addEventListener("pointermove",move);
+      h.addEventListener("pointerup",up);
+      h.addEventListener("pointercancel",up);
+    });
+  });
+})();
 document.querySelectorAll(".ship .body").forEach(function(body){
   var saved={};
   try{saved=JSON.parse(localStorage.getItem("mis-naves-checks-"+body.id)||"{}");}catch(e){}
