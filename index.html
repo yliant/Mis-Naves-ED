@@ -161,7 +161,7 @@ footer{color:var(--dim);text-align:center;margin-top:2rem;font-size:.85rem}
 </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v29</footer>
+<footer>App creada por Yliant Boulanne Varassona · v30</footer>
 </main>
 <script>
 document.querySelectorAll("[data-ship]").forEach(function(b){
@@ -180,7 +180,7 @@ document.querySelectorAll("[data-ship]").forEach(function(b){
     var order=JSON.parse(localStorage.getItem("mis-naves-order")||"[]");
     order.forEach(function(id){
       var sec=ships().filter(function(x){return sid(x)===id;})[0];
-      if(sec) main.appendChild(sec);
+      if(sec){var f=main.querySelector("footer"); if(f) main.insertBefore(sec,f); else main.appendChild(sec);}
     });
   }catch(e){}
   function save(){
